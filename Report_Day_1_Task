@@ -1,0 +1,21 @@
+How Haar Cascade works-
+  
+Haar Cascade detection uses a "sliding window" approach across an image to find specific patterns of light and dark pixels (Haar-like features). For faces, it looks for common traits, such as the bridge of the nose being lighter than the eyes or the eye region being darker than the upper cheeks.
+
+  Haar Features: These are rectangular patterns used to identify contrasts
+
+  In step 1 Library for image procesing is used that is opencv
+
+  In step 2, image is being loaded, "cv2.imread" reads the image.jpg
+
+  In Step 3, the image is converted to grayscale. Haar Cascades do not require color information to identify structures like edges or lines. Removing color reduces the data complexity, making the algorithm significantly faster.
+
+    In Step 4, loads the pre-trained haarcascade model .xml file for face detection pattern
+
+    In Step 5: Detect faces using detectMultiScale() with scaleFactor for pyramid scaling, minNeighbors for detection quality.
+
+    In Step 6, buid the rectangle around the face detected.
+      
+      step 7, Note for Cloud Users: In environments like Google Colab, Jupyter Notebooks, or headless SSH servers, cv2.imshow() will often cause an error because these systems don't have a "monitor" to draw a window on. In those cases, we usually skip this and look at the saved file instead.
+        
+    In step 8, save the output image using cv2.imwrite() and print face detection count.
